@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing & Direct Checkout — VaalaiApp Banana Mandi ERP</title>
+  <style>
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --gold-300: #fde047;
+      --slate-900: #0f172a;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-50: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--emerald-950), var(--emerald-900), var(--emerald-700));
+      color: #fff;
+      padding: 48px 20px 64px;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(253, 224, 71, 0.16);
+      color: var(--gold-300);
+      border: 1px solid rgba(253, 224, 71, 0.4);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 30px; font-weight: 900; }
+    .hero p { max-width: 680px; margin: 0 auto 18px; color: #e2e8f0; font-size: 15px; line-height: 1.5; }
+    .hero-actions a {
+      display: inline-block;
+      margin: 4px 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+    .btn-gold { background: var(--gold-300); color: var(--emerald-950); }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .container { max-width: 1060px; margin: -36px auto 48px; padding: 0 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .plan-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1.5px solid var(--slate-200);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .plan-card.popular { border: 2.5px solid var(--emerald-600); }
+    .tag {
+      align-self: flex-start;
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .plan-title { font-size: 18px; font-weight: 900; margin: 0; }
+    .plan-sub { font-size: 12.5px; color: var(--emerald-700); font-weight: 700; margin: 4px 0 14px; }
+    .price { font-size: 30px; font-weight: 900; }
+    .price span { font-size: 13px; color: var(--slate-600); font-weight: 600; }
+    .gst-note { font-size: 11.5px; color: var(--slate-600); margin-top: 4px; font-weight: 600; }
+    ul.features { list-style: none; padding: 0; margin: 18px 0; flex: 1; }
+    ul.features li { font-size: 13px; margin-bottom: 8px; font-weight: 600; color: #1e293b; }
+    ul.features li::before { content: "✓ "; color: var(--emerald-600); font-weight: 900; }
+    .select-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--emerald-700);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .checkout-box {
+      margin-top: 28px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 26px;
+      border: 1.5px solid var(--slate-200);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      margin-top: 16px;
+    }
+    .pay-panel {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .kv { font-size: 13px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; }
+    .kv b { color: var(--slate-900); }
+    .copy-btn {
+      background: #fff;
+      border: 1px solid var(--emerald-600);
+      color: var(--emerald-700);
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    label { display: block; font-size: 12px; font-weight: 800; margin: 10px 0 4px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+    .msg { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 700; display: none; }
+    .msg.ok { background: var(--emerald-50); color: var(--emerald-900); border: 1px solid #86efac; display: block; }
+    .msg.err { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; display: block; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="badge">14-DAY FREE TRIAL • ALL DEVICES INCLUDED • 18% GST ITC</div>
+    <h1>Simple, All-Inclusive Mandi ERP Pricing</h1>
+    <p>Every plan includes Android App + Windows Desktop App + Live Web App with unlimited Staff, Farmer &amp; Wholesale Buyer logins for your Mandi.</p>
+    <div class="hero-actions">
+      <a class="btn-gold" href="./">Open Live VaalaiApp Web</a>
+      <a class="btn-ghost" href="#direct-checkout">Direct UPI / Bank NEFT Checkout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+      <div class="plan-card">
+        <span class="tag">FLEXIBLE MONTHLY</span>
+        <h3 class="plan-title">Monthly Plan</h3>
+        <div class="plan-sub">Month-to-Month Full Access</div>
+        <div class="price">₹6,675 <span>/ month</span></div>
+        <div class="gst-note">Base ₹5,656.78 + 18% GST ₹1,018.22 (SAC 998314)</div>
+        <ul class="features">
+          <li>Android + Windows Desktop + Web App</li>
+          <li>Unlimited Mandi Devices &amp; Role Logins</li>
+          <li>Live Cloud Sync, Thermal &amp; A4 PDF Bills</li>
+          <li>18% B2B GST Tax Invoice (Full ITC)</li>
+        </ul>
+        <button class="select-btn" onclick="choosePlan('monthly')">Select Monthly — ₹6,675</button>
+      </div>
+
+      <div class="plan-card popular">
+        <span class="tag">MOST POPULAR • 1 MONTH FREE</span>
+        <h3 class="plan-title">Yearly Plan</h3>
+        <div class="plan-sub">Save ₹6,675 Every Year</div>
+        <div class="price">₹73,425 <span>/ year</span></div>
+        <div class="gst-note">Base ₹62,224.58 + 18% GST ₹11,200.42 (SAC 998314)</div>
+        <ul class="features">
+          <li>Everything in Monthly + 1 Month Free</li>
+          <li>Android + Windows Desktop + Web App</li>
+          <li>Unlimited Mandi Devices &amp; Role Logins</li>
+          <li>18% B2B GST Tax Invoice (Full ITC)</li>
+        </ul>
+        <button class="select-btn" onclick="choosePlan('yearly')">Select Yearly — ₹73,425</button>
+      </div>
+
+      <div class="plan-card">
+        <span class="tag">LIFETIME LICENSE • 3× ANNUAL</span>
+        <h3 class="plan-title">Lifetime Plan</h3>
+        <div class="plan-sub">One-Time Payment • Zero Renewals Forever</div>
+        <div class="price">₹2,20,275 <span>one-time</span></div>
+        <div class="gst-note">Base ₹1,86,673.73 + 18% GST ₹33,601.27 (SAC 998314)</div>
+        <ul class="features">
+          <li>Permanent Lifetime Workspace License</li>
+          <li>Android + Windows Desktop + Web App</li>
+          <li>Unlimited Mandi Devices &amp; Role Logins</li>
+          <li>18% B2B GST Tax Invoice (Full ITC)</li>
+        </ul>
+        <button class="select-btn" onclick="choosePlan('lifetime')">Select Lifetime — ₹2,20,275</button>
+      </div>
+    </div>
+
+    <div class="checkout-box" id="direct-checkout">
+      <h2 style="margin:0 0 6px;font-size:20px;">Direct UPI / Bank NEFT Checkout &amp; Instant UTR Unlock</h2>
+      <p style="margin:0;font-size:13px;color:#475569;">Pay via UPI or Bank NEFT/RTGS using the details below, then submit your 12-digit UTR to unlock your Mandi across Web, Windows Desktop &amp; Android immediately!</p>
+
+      <div class="two-col">
+        <div class="pay-panel">
+          <h3 style="margin:0 0 12px;font-size:15px;color:#064e3b;">1. Direct Business UPI &amp; Bank Details</h3>
+          <div class="kv"><span>Direct UPI ID:</span> <span><b id="upiText">vaalaiapp@upi</b> <button class="copy-btn" onclick="copyText('vaalaiapp@upi')">Copy</button></span></div>
+          <div class="kv"><span>Account Name:</span> <b>Aaghaa Solutions</b></div>
+          <div class="kv"><span>Bank Name:</span> <b>HDFC Bank (Main Branch, TN)</b></div>
+          <div class="kv"><span>Account Number:</span> <span><b>00000000000000</b> <button class="copy-btn" onclick="copyText('00000000000000')">Copy</button></span></div>
+          <div class="kv"><span>IFSC Code:</span> <span><b>HDFC0000000</b> <button class="copy-btn" onclick="copyText('HDFC0000000')">Copy</button></span></div>
+          <div class="kv"><span>Seller GSTIN:</span> <b>33AAAAA0000A1Z5 (SAC 998314)</b></div>
+          <hr style="border:none;border-top:1px solid #cbd5e1;margin:14px 0;" />
+          <div style="font-size:12px;color:#475569;line-height:1.45;">
+            <b>Tip:</b> Registered Mandi Owners can also sign in to <a href="./" style="color:#047857;font-weight:700;">VaalaiApp Web</a> or Windows Desktop to scan a dynamic UPI QR code and download a Proforma GST Invoice PDF!
+          </div>
+        </div>
+
+        <div class="pay-panel">
+          <h3 style="margin:0 0 8px;font-size:15px;color:#064e3b;">2. Submit 12-Digit UTR for Instant Unlock</h3>
+          <form id="utrForm">
+            <label for="planSelect">Selected Plan</label>
+            <select id="planSelect" aria-label="Selected Plan">
+              <option value="monthly">Monthly Plan — ₹6,675 (Incl. 18% GST)</option>
+              <option value="yearly" selected>Yearly Plan — ₹73,425 (1 Month Free, Incl. 18% GST)</option>
+              <option value="lifetime">Lifetime Plan — ₹2,20,275 (Incl. 18% GST)</option>
+            </select>
+
+            <label for="wsOrPhone">Registered Owner 10-Digit Mobile or Workspace ID *</label>
+            <input id="wsOrPhone" type="text" placeholder="e.g. 9876543210 or mandi-9876543210" required />
+
+            <label for="ownerEmail">Owner Email (For Official GST Tax Invoice) *</label>
+            <input id="ownerEmail" type="email" placeholder="mandi.owner@gmail.com" required />
+
+            <label for="bizName">Mandi Legal Name &amp; Optional GSTIN</label>
+            <div style="display:flex;gap:8px;">
+              <input id="bizName" type="text" aria-label="Mandi Legal Name" placeholder="Mandi Legal Name" />
+              <input id="gstin" type="text" aria-label="Customer GSTIN" placeholder="GSTIN (Optional)" style="text-transform:uppercase;" />
+            </div>
+
+            <label for="utrInput">Payment Method &amp; 12-Digit UTR / Bank Ref *</label>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+              <select id="payMethod" aria-label="Payment Method" style="max-width:155px;">
+                <option value="upi_qr">UPI</option>
+                <option value="neft_rtgs">NEFT / RTGS</option>
+              </select>
+              <input id="utrInput" type="text" placeholder="12-digit UTR / Ref No." required />
+            </div>
+
+            <button type="submit" class="select-btn" id="submitUtrBtn">Submit UTR &amp; Unlock All Devices Now</button>
+            <div id="utrResult" class="msg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://xjzoqefwmkqiqswjnjfl.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_YRJhWMhlHlR7pX8Mp5KtEw_sUzcj4Fl';
+    const PRICES = { monthly: 6675, yearly: 73425, lifetime: 220275 };
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('plan') && PRICES[params.get('plan')]) {
+      document.getElementById('planSelect').value = params.get('plan');
+    }
+    if (params.get('workspace')) {
+      document.getElementById('wsOrPhone').value = params.get('workspace');
+    }
+    if (params.get('email')) {
+      document.getElementById('ownerEmail').value = params.get('email');
+    }
+    if (params.get('gstin')) {
+      document.getElementById('gstin').value = params.get('gstin');
+    }
+
+    function choosePlan(plan) {
+      document.getElementById('planSelect').value = plan;
+      document.getElementById('direct-checkout').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyText(val) {
+      navigator.clipboard.writeText(val);
+      alert('Copied: ' + val);
+    }
+
+    document.getElementById('utrForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const box = document.getElementById('utrResult');
+      const btn = document.getElementById('submitUtrBtn');
+      box.className = 'msg';
+      box.style.display = 'none';
+
+      const cycle = document.getElementById('planSelect').value;
+      const rawWs = document.getElementById('wsOrPhone').value.trim();
+      const digits = rawWs.replace(/[^0-9]/g, '').slice(-10);
+      const workspaceCode = rawWs.startsWith('mandi-') ? rawWs : (digits.length === 10 ? `mandi-${digits}` : rawWs);
+      const email = document.getElementById('ownerEmail').value.trim().toLowerCase();
+      const bizName = document.getElementById('bizName').value.trim();
+      const gstin = document.getElementById('gstin').value.trim().toUpperCase();
+      const method = document.getElementById('payMethod').value;
+      const utr = document.getElementById('utrInput').value.trim().toUpperCase().replace(/\s+/g, '');
+
+      if (utr.length < 6) {
+        box.textContent = 'Please enter a valid UTR / Bank Reference number (at least 6 characters).';
+        box.className = 'msg err';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting & Unlocking Workspace...';
+
+      try {
+        const now = new Date();
+        const provisionalUntil = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
+        const reqId = `pay-${Date.now()}-${Math.floor(Math.random() * 9000 + 1000)}`;
+        const amount = PRICES[cycle];
+
+        const headers = {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json'
+        };
+
+        const reqResp = await fetch(`${SUPABASE_URL}/rest/v1/vaalai_payment_requests`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            id: reqId,
+            workspace_code: workspaceCode,
+            business_name: bizName || workspaceCode,
+            owner_phone: digits,
+            owner_email: email,
+            billing_cycle: cycle,
+            amount_inr: amount,
+            payment_method: method,
+            utr_number: utr,
+            customer_gstin: gstin,
+            billing_legal_name: bizName || workspaceCode,
+            status: 'pending_verification',
+            created_at: now.toISOString()
+          })
+        });
+
+        if (!reqResp.ok) {
+          throw new Error('Could not record UTR in cloud. Please verify your internet connection.');
+        }
+
+        // Grant immediate 24h provisional unlock across Android, Desktop & Web
+        await fetch(`${SUPABASE_URL}/rest/v1/vaalai_workspace_subscriptions?on_conflict=workspace_code`, {
+          method: 'POST',
+          headers: { ...headers, 'Prefer': 'resolution=merge-duplicates' },
+          body: JSON.stringify({
+            workspace_code: workspaceCode,
+            business_name: bizName || workspaceCode,
+            owner_phone: digits,
+            owner_email: email,
+            provisional_unlock_until: provisionalUntil,
+            customer_gstin: gstin,
+            billing_legal_name: bizName || workspaceCode,
+            updated_at: now.toISOString()
+          })
+        });
+
+        fetch(`${SUPABASE_URL}/functions/v1/send-subscription-emails`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            mode: 'utr_submitted',
+            workspace_code: workspaceCode,
+            payment_request_id: reqId,
+            utr_number: utr,
+            billing_cycle: cycle,
+            amount_inr: amount,
+            payment_method: method,
+            customer_gstin: gstin,
+            business_name: bizName || workspaceCode,
+            owner_phone: digits,
+            owner_email: email
+          })
+        }).catch(() => {});
+
+        box.innerHTML = `UTR <b>${utr}</b> submitted! Workspace <b>${workspaceCode}</b> is now unlocked across Web, Windows Desktop &amp; Android!`;
+        box.className = 'msg ok';
+      } catch (err) {
+        box.textContent = err.message || String(err);
+        box.className = 'msg err';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit UTR & Unlock All Devices Now';
+      }
+    });
+  </script>
+</body>
+</html>
