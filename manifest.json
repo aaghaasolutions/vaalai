@@ -1,11 +1,11 @@
 {
-    "name": "Vaalai — Banana Merchant ERP",
+    "name": "Vaalai — Banana Merchant App",
     "short_name": "Vaalai",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#065F46",
     "theme_color": "#065F46",
-    "description": "Vaalai — Professional Banana Merchant ERP, Mandi Accounting, Pattiyal & Trading System.",
+    "description": "Vaalai — Banana Merchant Billing, Pattiyal, Cashbook & Trading App.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
