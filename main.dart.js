@@ -148091,7 +148091,7 @@ case 1:return A.u(q,r)}})
 return A.v($async$$1,r)},
 $S:118}
 A.aZB.prototype={
-$1(a1){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f=h.a,e=A.fk(g,B.a9n,f),d=t.n_,c=A.ea(A.a([A.aP("VaalaiApp",A.bG(g,B.cv,g,g,g,g,g,g,g,B.as,g,g,18,g,B.aG,g,!0,g,g,g,g),g,g),new A.cc(g,3,g),A.aP("Aaghaa Solutions (VaalaiApp)",B.bVT,g,g),A.aP("5/145/1, Vadakuthottam, Akkaraithathappali, Alampalayam, Sathyamangalam, Erode, Tamil Nadu, India - 63840",B.c_x,g,g),new A.cc(g,3,g),A.aP("Seller GSTIN: 33BGZPC6586R1Z8  |  State: Tamil Nadu (33)",A.bG(g,A.a6J("#FDE047"),g,g,g,g,g,g,g,B.as,g,g,9.5,g,B.aG,g,!0,g,g,g,g),g,g)],d),B.ct,B.bp),b=h.b,a=b?"PROFORMA INVOICE":"TAX INVOICE",a0=h.c
+$1(a1){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f=h.a,e=A.fk(g,B.a9n,f),d=t.n_,c=A.ea(A.a([A.aP("VaalaiApp",A.bG(g,B.cv,g,g,g,g,g,g,g,B.as,g,g,18,g,B.aG,g,!0,g,g,g,g),g,g),new A.cc(g,3,g),A.aP("Aaghaa Solutions (VaalaiApp)",B.bVT,g,g),A.aP("5/145/1, Vadakuthottam, Akkaraithathappali, Alampalayam, Sathyamangalam, Erode, Tamil Nadu, India - 638402",B.c_x,g,g),new A.cc(g,3,g),A.aP("Seller GSTIN: 33BGZPC6586R1Z8  |  State: Tamil Nadu (33)",A.bG(g,A.a6J("#FDE047"),g,g,g,g,g,g,g,B.as,g,g,9.5,g,B.aG,g,!0,g,g,g,g),g,g)],d),B.ct,B.bp),b=h.b,a=b?"PROFORMA INVOICE":"TAX INVOICE",a0=h.c
 e=A.cW(g,A.hY(A.a([c,A.cW(g,A.ea(A.a([A.aP(a,A.bG(g,f,g,g,g,g,g,g,g,B.as,g,g,12,g,B.aG,g,!0,g,g,g,g),g,g),new A.cc(g,2,g),A.aP("No: "+a0.a,A.bG(g,g,g,g,g,g,g,g,g,B.as,g,g,9.5,g,B.aG,g,!0,g,g,g,g),g,g),A.aP("Date: "+h.d,B.o_,g,g)],d),B.hG,B.bp),g,g,B.aaP,g,g,B.JJ,g)],d),B.ct,B.cU),g,g,e,g,g,B.air,g)
 a=h.e
 c=new A.ep(a,1,B.cA)
@@ -148139,7 +148139,7 @@ f=A.cW(g,b?A.ea(A.a([A.aP("DIRECT BANK NEFT / RTGS / UPI PAYMENT INSTRUCTIONS",A
 a0=A.c1t()
 a=A.nJ(a,g,g)
 b=b?"Proforma Invoice":"GST Tax Invoice"
-return A.ea(A.a([e,new A.cc(g,16,g),c,new A.cc(g,16,g),k,new A.cc(g,12,g),new A.vt(B.h7,g,g,l),new A.cc(g,18,g),f,a0,a,A.aP("Computer-generated "+b+" from Aaghaa Solutions (VaalaiApp). No physical signature required. Support: support@aaghaasolutions.com | +91 90000 00000",A.bG(g,s,g,g,g,g,g,g,g,B.as,g,g,8,g,g,g,!0,g,g,g,g),B.xy,g)],d),B.oY,B.bp)},
+return A.ea(A.a([e,new A.cc(g,16,g),c,new A.cc(g,16,g),k,new A.cc(g,12,g),new A.vt(B.h7,g,g,l),new A.cc(g,18,g),f,a0,a,A.aP("Computer-generated "+b+" from Aaghaa Solutions (VaalaiApp). No physical signature required. Support: aaghaasolutions@gmail.com | +91 99944 67301",A.bG(g,s,g,g,g,g,g,g,g,B.as,g,g,8,g,g,g,!0,g,g,g,g),B.xy,g)],d),B.oY,B.bp)},
 $S:123}
 A.ap2.prototype={
 $1(a){var s=a.p(0,B.aV),r=s?B.I:B.ae

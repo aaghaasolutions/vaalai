@@ -1,277 +1,980 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pricing & Direct Checkout — VaalaiApp Banana Mandi ERP</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="VaalaiApp subscription plans and direct GST checkout by Aaghaa Solutions. One license covers Android, Windows Desktop, and Live Web." />
+  <title>Plans &amp; Direct Checkout | VaalaiApp — Aaghaa Solutions</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
   <style>
     :root {
-      --emerald-950: #022c22;
-      --emerald-900: #064e3b;
-      --emerald-700: #047857;
-      --emerald-600: #059669;
-      --emerald-50: #ecfdf5;
-      --gold-300: #fde047;
-      --slate-900: #0f172a;
-      --slate-600: #475569;
-      --slate-200: #e2e8f0;
-      --slate-50: #f8fafc;
+      --navy: #071b33;
+      --navy-deep: #031225;
+      --navy-mid: #0c376b;
+      --blue: #1262d6;
+      --cyan: #18b8c4;
+      --cyan-soft: #6fe0e8;
+      --ink: #152438;
+      --muted: #617084;
+      --light: #f3f7fb;
+      --line: #dbe5ef;
+      --ok-bg: #ecfdf5;
+      --ok-fg: #065f46;
+      --ok-line: #a7f3d0;
+      --err-bg: #fef2f2;
+      --err-fg: #b91c1c;
+      --err-line: #fecaca;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--slate-50);
-      color: var(--slate-900);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.6;
     }
-    .hero {
-      background: linear-gradient(135deg, var(--emerald-950), var(--emerald-900), var(--emerald-700));
+
+    .wrap { width: min(1140px, calc(100% - 36px)); margin: auto; }
+
+    /* Sticky Corporate Navbar (Aaghaa Solutions style) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 27, 51, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       color: #fff;
-      padding: 48px 20px 64px;
-      text-align: center;
     }
-    .hero .badge {
-      display: inline-block;
-      background: rgba(253, 224, 71, 0.16);
-      color: var(--gold-300);
-      border: 1px solid rgba(253, 224, 71, 0.4);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 12px;
+    .nav {
+      min-height: 74px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
     }
-    .hero h1 { margin: 0 0 10px; font-size: 30px; font-weight: 900; }
-    .hero p { max-width: 680px; margin: 0 auto 18px; color: #e2e8f0; font-size: 15px; line-height: 1.5; }
-    .hero-actions a {
-      display: inline-block;
-      margin: 4px 6px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 13.5px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
       text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    .btn-gold { background: var(--gold-300); color: var(--emerald-950); }
-    .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
-    .container { max-width: 1060px; margin: -36px auto 48px; padding: 0 18px; }
-    .grid {
+    .logo {
+      width: 44px;
+      height: 44px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 12px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(24, 184, 196, 0.25);
+    }
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 10px;
+      padding: 2px;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text strong { font-size: 1rem; color: #fff; }
+    .brand-text span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan-soft);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .nav nav a {
+      color: #dce9f7;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+    .nav nav a:hover { color: var(--cyan-soft); }
+    .nav-cta {
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #fff !important;
+      font-weight: 750 !important;
+      box-shadow: 0 6px 18px rgba(18, 98, 214, 0.35);
+    }
+
+    /* Hero Band */
+    .hero {
+      padding: 72px 0 78px;
+      background: radial-gradient(circle at 85% 20%, rgba(24, 184, 196, 0.18), transparent 42%),
+                  linear-gradient(145deg, #06172c, #0c376b);
+      color: #fff;
+    }
+    .heroGrid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--cyan-soft);
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.3vw, 3.6rem);
+      line-height: 1.05;
+      margin: 12px 0 18px;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+    }
+    .hero p {
+      color: #c8d7e7;
+      font-size: 1.04rem;
+      margin: 0 0 24px;
+      max-width: 580px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      font-weight: 750;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(18, 98, 214, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 16px 32px rgba(18, 98, 214, 0.45); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(220, 233, 247, 0.28);
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: background 0.15s ease;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.15); }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+    }
+    .hero-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hero-card-head img {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: #fff;
+      padding: 3px;
+    }
+    .hero-card-head h3 { margin: 0; font-size: 1.05rem; color: #fff; }
+    .hero-card-head span { font-size: 0.8rem; color: var(--cyan-soft); font-weight: 600; }
+    .hero-highlights { display: grid; gap: 12px; }
+    .hero-hl {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #dce9f7;
+    }
+    .hero-hl b { color: #fff; }
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, rgba(24, 184, 196, 0.28), rgba(18, 98, 214, 0.35));
+      border: 1px solid rgba(111, 224, 232, 0.45);
+      color: var(--cyan-soft);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .tint { background: var(--light); }
+    .dark { background: var(--navy); color: #fff; }
+    .section-eyebrow {
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: block;
+    }
+    .dark .section-eyebrow { color: var(--cyan-soft); }
+    h2 {
+      font-size: clamp(1.8rem, 3.3vw, 2.7rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin: 10px 0 12px;
+      font-weight: 900;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 34px;
+      font-size: 1rem;
+    }
+
+    /* Pricing Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
     }
     .plan-card {
       background: #fff;
+      border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 24px;
-      border: 1.5px solid var(--slate-200);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px #071b3312;
       display: flex;
       flex-direction: column;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .plan-card.popular { border: 2.5px solid var(--emerald-600); }
+    .plan-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px #071b331a;
+    }
+    .plan-card.popular {
+      border: 2px solid var(--blue);
+      box-shadow: 0 18px 44px rgba(18, 98, 214, 0.14);
+    }
+    .plan-card.selected {
+      border: 2px solid var(--cyan);
+      box-shadow: 0 18px 44px rgba(24, 184, 196, 0.18);
+    }
     .tag {
       align-self: flex-start;
-      background: var(--emerald-50);
-      color: var(--emerald-700);
-      font-size: 11px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--light);
+      color: var(--blue);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
     }
-    .plan-title { font-size: 18px; font-weight: 900; margin: 0; }
-    .plan-sub { font-size: 12.5px; color: var(--emerald-700); font-weight: 700; margin: 4px 0 14px; }
-    .price { font-size: 30px; font-weight: 900; }
-    .price span { font-size: 13px; color: var(--slate-600); font-weight: 600; }
-    .gst-note { font-size: 11.5px; color: var(--slate-600); margin-top: 4px; font-weight: 600; }
-    ul.features { list-style: none; padding: 0; margin: 18px 0; flex: 1; }
-    ul.features li { font-size: 13px; margin-bottom: 8px; font-weight: 600; color: #1e293b; }
-    ul.features li::before { content: "✓ "; color: var(--emerald-600); font-weight: 900; }
+    .plan-card.popular .tag {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #fff;
+      border: none;
+    }
+    .plan-title { margin: 0; font-size: 1.25rem; font-weight: 850; color: var(--navy); }
+    .plan-sub { margin: 4px 0 16px; font-size: 0.86rem; font-weight: 650; color: var(--blue); }
+    .price {
+      font-size: 2.15rem;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .price span { font-size: 0.9rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+    .gst-note {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    ul.features { list-style: none; padding: 0; margin: 18px 0 22px; flex: 1; }
+    ul.features li {
+      font-size: 0.9rem;
+      margin-bottom: 9px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    ul.features li::before {
+      content: "✓";
+      color: var(--blue);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
     .select-btn {
       width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: none;
-      background: var(--emerald-700);
-      color: #fff;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .checkout-box {
-      margin-top: 28px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--blue);
       background: #fff;
-      border-radius: 22px;
-      padding: 26px;
-      border: 1.5px solid var(--slate-200);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
+    .select-btn:hover { background: var(--light); }
+    .plan-card.popular .select-btn,
+    .select-btn.primary {
+      border: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 10px 22px rgba(18, 98, 214, 0.28);
+    }
+
+    /* Checkout Split Layout */
     .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-      margin-top: 16px;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
     }
-    .pay-panel {
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .kv { font-size: 13px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; }
-    .kv b { color: var(--slate-900); }
-    .copy-btn {
+    .panel {
       background: #fff;
-      border: 1px solid var(--emerald-600);
-      color: var(--emerald-700);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 14px 36px #071b3312;
+    }
+    .panel.accent-left { border-left: 5px solid var(--blue); }
+    .panel h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 850;
+      color: var(--navy);
+    }
+    .panel-desc {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .summary-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #06172c, #0c376b);
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .summary-strip small {
+      display: block;
+      color: var(--cyan-soft);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .summary-strip strong { font-size: 1.08rem; }
+    .summary-amount { font-size: 1.3rem; font-weight: 900; color: #fff; text-align: right; }
+
+    .kv-list { border-top: 1px solid var(--line); }
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.88rem;
+    }
+    .kv span.lbl { color: var(--muted); font-weight: 600; }
+    .kv .val-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; text-align: right; }
+    .kv b { color: var(--navy); font-weight: 800; }
+    .copy-btn {
+      background: var(--light);
+      border: 1px solid var(--line);
+      color: var(--blue);
       border-radius: 7px;
-      padding: 2px 8px;
-      font-size: 11px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
       font-weight: 800;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    label { display: block; font-size: 12px; font-weight: 800; margin: 10px 0 4px; }
+    .copy-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .copy-btn.copied { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+
+    .upi-action-bar {
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--light);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .remark-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #fff;
+      border: 1px dashed var(--blue);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-all;
+    }
+
+    /* Form */
+    label.field-lbl {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin: 12px 0 5px;
+    }
     input, select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--slate-200);
+      padding: 11px 13px;
+      border: 1.5px solid var(--line);
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .msg { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 700; display: none; }
-    .msg.ok { background: var(--emerald-50); color: var(--emerald-900); border: 1px solid #86efac; display: block; }
-    .msg.err { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; display: block; }
+    input:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(18, 98, 214, 0.12);
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-method { display: grid; grid-template-columns: 155px 1fr; gap: 10px; margin-bottom: 16px; }
+    .msg {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+      line-height: 1.45;
+    }
+    .msg.ok { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-line); display: block; }
+    .msg.err { background: var(--err-bg); color: var(--err-fg); border: 1px solid var(--err-line); display: block; }
+
+    /* Dark Showcase Band */
+    .dark-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .dark p { color: #c2d0e0; margin: 0; }
+    .platform-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .platform-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(111, 224, 232, 0.28);
+      color: #dce9f7;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Registration & Contact (Matching index.html) */
+    .reg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+    .reg div {
+      padding: 22px 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px #071b3312;
+    }
+    .reg label {
+      display: block;
+      color: var(--blue);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .reg strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 1.02rem;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+
+    address.contact-card {
+      font-style: normal;
+      background: #fff;
+      padding: 14px 26px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px #071b3316;
+    }
+    address.contact-card p {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      margin: 0;
+      font-size: 0.92rem;
+    }
+    address.contact-card p:last-child { border-bottom: none; }
+    address.contact-card span { color: var(--muted); font-weight: 600; }
+    address.contact-card a { color: var(--blue); font-weight: 700; text-decoration: none; }
+    address.contact-card a:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer {
+      padding: 34px 0;
+      background: var(--navy-deep);
+      color: #c3d1df;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .foot-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; }
+    .foot-brand img { width: 28px; height: 28px; border-radius: 7px; background: #fff; padding: 2px; }
+    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .foot a { color: #dce9f7; text-decoration: none; }
+    .foot a:hover { color: var(--cyan-soft); }
+
+    @media (max-width: 900px) {
+      .heroGrid, .cards, .two-col, .dark-grid, .reg { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; padding: 14px 0; flex-direction: column; gap: 12px; }
+      .nav nav { gap: 12px; }
+      .hero { padding: 52px 0; }
+      section { padding: 54px 0; }
+      .row-2, .row-method { grid-template-columns: 1fr; }
+      address.contact-card p { grid-template-columns: 1fr; gap: 2px; }
+    }
   </style>
 </head>
 <body>
-  <div class="hero">
-    <div class="badge">14-DAY FREE TRIAL • ALL DEVICES INCLUDED • 18% GST ITC</div>
-    <h1>Simple, All-Inclusive Mandi ERP Pricing</h1>
-    <p>Every plan includes Android App + Windows Desktop App + Live Web App with unlimited Staff, Farmer &amp; Wholesale Buyer logins for your Mandi.</p>
-    <div class="hero-actions">
-      <a class="btn-gold" href="./">Open Live VaalaiApp Web</a>
-      <a class="btn-ghost" href="#direct-checkout">Direct UPI / Bank NEFT Checkout</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./">
+        <span class="logo">
+          <img class="brand-logo-img" src="icons/aaghaa-logo.png" alt="Aaghaa Solutions logo" />
+          <b hidden>AS</b>
+        </span>
+        <span class="brand-text">
+          <strong>Aaghaa Solutions</strong>
+          <span>VaalaiApp Mandi ERP</span>
+        </span>
+      </a>
+      <nav>
+        <a href="#plans">Plans</a>
+        <a href="#direct-checkout">Direct Checkout</a>
+        <a href="#registration">GST &amp; Registration</a>
+        <a href="#contact">Support</a>
+        <a class="nav-cta" href="./">Open Live Web App</a>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <div class="container">
-    <div class="grid">
-      <div class="plan-card">
-        <span class="tag">FLEXIBLE MONTHLY</span>
-        <h3 class="plan-title">Monthly Plan</h3>
-        <div class="plan-sub">Month-to-Month Full Access</div>
-        <div class="price">₹6,675 <span>/ month</span></div>
-        <div class="gst-note">Base ₹5,656.78 + 18% GST ₹1,018.22 (SAC 998314)</div>
-        <ul class="features">
-          <li>Android + Windows Desktop + Web App</li>
-          <li>Unlimited Mandi Devices &amp; Role Logins</li>
-          <li>Live Cloud Sync, Thermal &amp; A4 PDF Bills</li>
-          <li>18% B2B GST Tax Invoice (Full ITC)</li>
-        </ul>
-        <button class="select-btn" onclick="choosePlan('monthly')">Select Monthly — ₹6,675</button>
-      </div>
-
-      <div class="plan-card popular">
-        <span class="tag">MOST POPULAR • 1 MONTH FREE</span>
-        <h3 class="plan-title">Yearly Plan</h3>
-        <div class="plan-sub">Save ₹6,675 Every Year</div>
-        <div class="price">₹73,425 <span>/ year</span></div>
-        <div class="gst-note">Base ₹62,224.58 + 18% GST ₹11,200.42 (SAC 998314)</div>
-        <ul class="features">
-          <li>Everything in Monthly + 1 Month Free</li>
-          <li>Android + Windows Desktop + Web App</li>
-          <li>Unlimited Mandi Devices &amp; Role Logins</li>
-          <li>18% B2B GST Tax Invoice (Full ITC)</li>
-        </ul>
-        <button class="select-btn" onclick="choosePlan('yearly')">Select Yearly — ₹73,425</button>
-      </div>
-
-      <div class="plan-card">
-        <span class="tag">LIFETIME LICENSE • 3× ANNUAL</span>
-        <h3 class="plan-title">Lifetime Plan</h3>
-        <div class="plan-sub">One-Time Payment • Zero Renewals Forever</div>
-        <div class="price">₹2,20,275 <span>one-time</span></div>
-        <div class="gst-note">Base ₹1,86,673.73 + 18% GST ₹33,601.27 (SAC 998314)</div>
-        <ul class="features">
-          <li>Permanent Lifetime Workspace License</li>
-          <li>Android + Windows Desktop + Web App</li>
-          <li>Unlimited Mandi Devices &amp; Role Logins</li>
-          <li>18% B2B GST Tax Invoice (Full ITC)</li>
-        </ul>
-        <button class="select-btn" onclick="choosePlan('lifetime')">Select Lifetime — ₹2,20,275</button>
-      </div>
-    </div>
-
-    <div class="checkout-box" id="direct-checkout">
-      <h2 style="margin:0 0 6px;font-size:20px;">Direct UPI / Bank NEFT Checkout &amp; Instant UTR Unlock</h2>
-      <p style="margin:0;font-size:13px;color:#475569;">Pay via UPI or Bank NEFT/RTGS using the details below, then submit your 12-digit UTR to unlock your Mandi across Web, Windows Desktop &amp; Android immediately!</p>
-
-      <div class="two-col">
-        <div class="pay-panel">
-          <h3 style="margin:0 0 12px;font-size:15px;color:#064e3b;">1. Direct Business UPI &amp; Bank Details</h3>
-          <div class="kv"><span>Direct UPI ID:</span> <span><b id="upiText">vaalaiapp@upi</b> <button class="copy-btn" onclick="copyText('vaalaiapp@upi')">Copy</button></span></div>
-          <div class="kv"><span>Account Name:</span> <b>Aaghaa Solutions</b></div>
-          <div class="kv"><span>Bank Name:</span> <b>HDFC Bank (Main Branch, TN)</b></div>
-          <div class="kv"><span>Account Number:</span> <span><b>00000000000000</b> <button class="copy-btn" onclick="copyText('00000000000000')">Copy</button></span></div>
-          <div class="kv"><span>IFSC Code:</span> <span><b>HDFC0000000</b> <button class="copy-btn" onclick="copyText('HDFC0000000')">Copy</button></span></div>
-          <div class="kv"><span>Seller GSTIN:</span> <b>33AAAAA0000A1Z5 (SAC 998314)</b></div>
-          <hr style="border:none;border-top:1px solid #cbd5e1;margin:14px 0;" />
-          <div style="font-size:12px;color:#475569;line-height:1.45;">
-            <b>Tip:</b> Registered Mandi Owners can also sign in to <a href="./" style="color:#047857;font-weight:700;">VaalaiApp Web</a> or Windows Desktop to scan a dynamic UPI QR code and download a Proforma GST Invoice PDF!
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap heroGrid">
+        <div>
+          <span class="eyebrow">14-DAY FREE TRIAL • ALL PLATFORMS • 18% GST ITC</span>
+          <h1>Simple, all-inclusive Mandi ERP pricing.</h1>
+          <p>
+            Run procurement, customer pattiyals, wholesale shop billing, and cashbooks across Android, Windows Desktop, and Live Web—under one unified workspace license.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#direct-checkout">Proceed to Direct Checkout</a>
+            <a class="btn-ghost" href="./">Launch VaalaiApp Web</a>
           </div>
         </div>
 
-        <div class="pay-panel">
-          <h3 style="margin:0 0 8px;font-size:15px;color:#064e3b;">2. Submit 12-Digit UTR for Instant Unlock</h3>
-          <form id="utrForm">
-            <label for="planSelect">Selected Plan</label>
-            <select id="planSelect" aria-label="Selected Plan">
-              <option value="monthly">Monthly Plan — ₹6,675 (Incl. 18% GST)</option>
-              <option value="yearly" selected>Yearly Plan — ₹73,425 (1 Month Free, Incl. 18% GST)</option>
-              <option value="lifetime">Lifetime Plan — ₹2,20,275 (Incl. 18% GST)</option>
-            </select>
-
-            <label for="wsOrPhone">Registered Owner 10-Digit Mobile or Workspace ID *</label>
-            <input id="wsOrPhone" type="text" placeholder="e.g. 9876543210 or mandi-9876543210" required />
-
-            <label for="ownerEmail">Owner Email (For Official GST Tax Invoice) *</label>
-            <input id="ownerEmail" type="email" placeholder="mandi.owner@gmail.com" required />
-
-            <label for="bizName">Mandi Legal Name &amp; Optional GSTIN</label>
-            <div style="display:flex;gap:8px;">
-              <input id="bizName" type="text" aria-label="Mandi Legal Name" placeholder="Mandi Legal Name" />
-              <input id="gstin" type="text" aria-label="Customer GSTIN" placeholder="GSTIN (Optional)" style="text-transform:uppercase;" />
+        <div class="hero-card">
+          <div class="hero-card-head">
+            <img class="optional-img" src="favicon.png" alt="VaalaiApp icon" />
+            <div>
+              <h3>Every Workspace Includes</h3>
+              <span>Instant multi-device sync via Supabase Cloud</span>
             </div>
-
-            <label for="utrInput">Payment Method &amp; 12-Digit UTR / Bank Ref *</label>
-            <div style="display:flex;gap:8px;margin-bottom:12px;">
-              <select id="payMethod" aria-label="Payment Method" style="max-width:155px;">
-                <option value="upi_qr">UPI</option>
-                <option value="neft_rtgs">NEFT / RTGS</option>
-              </select>
-              <input id="utrInput" type="text" placeholder="12-digit UTR / Ref No." required />
+          </div>
+          <div class="hero-highlights">
+            <div class="hero-hl">
+              <span class="dot">1</span>
+              <div><b>Android + Windows + Web Access</b> — Log in from unlimited Mandi staff, customer, and shop accounts.</div>
             </div>
-
-            <button type="submit" class="select-btn" id="submitUtrBtn">Submit UTR &amp; Unlock All Devices Now</button>
-            <div id="utrResult" class="msg"></div>
-          </form>
+            <div class="hero-hl">
+              <span class="dot">2</span>
+              <div><b>Zero Gateway Fee on Direct UPI &amp; NEFT</b> — Instant 24-hour unlock when you submit your UTR reference.</div>
+            </div>
+            <div class="hero-hl">
+              <span class="dot">3</span>
+              <div><b>18% B2B GST Tax Invoice (SAC 998314)</b> — Automatic sequential GST invoice emailed to claim full Input Tax Credit.</div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- Plans Grid -->
+    <section id="plans">
+      <div class="wrap">
+        <span class="section-eyebrow">SUBSCRIPTION PLANS</span>
+        <h2>Built for active Banana Mandis.</h2>
+        <p class="section-sub">All prices are inclusive of 18% GST (SAC 998314). Select any plan below to prefill your direct UPI / NEFT checkout.</p>
+
+        <div class="cards">
+          <article class="plan-card" id="card-monthly">
+            <span class="tag">FLEXIBLE MONTHLY</span>
+            <h3 class="plan-title">Monthly Plan</h3>
+            <div class="plan-sub">Month-to-Month Full Access</div>
+            <div class="price">₹6,675 <span>/ month</span></div>
+            <div class="gst-note">Base ₹5,656.78 + 18% GST ₹1,018.22</div>
+            <ul class="features">
+              <li>Android + Windows Desktop + Web App</li>
+              <li>Unlimited Mandi Devices &amp; Role Logins</li>
+              <li>Live Cloud Sync, Thermal &amp; A4 PDF Bills</li>
+              <li>18% B2B GST Tax Invoice (Full ITC)</li>
+            </ul>
+            <button type="button" class="select-btn" onclick="choosePlan('monthly')">Select Monthly — ₹6,675</button>
+          </article>
+
+          <article class="plan-card popular selected" id="card-yearly">
+            <span class="tag">MOST POPULAR • 1 MONTH FREE</span>
+            <h3 class="plan-title">Yearly Plan</h3>
+            <div class="plan-sub">Save ₹6,675 Every Year</div>
+            <div class="price">₹73,425 <span>/ year</span></div>
+            <div class="gst-note">Base ₹62,224.58 + 18% GST ₹11,200.42</div>
+            <ul class="features">
+              <li>Everything in Monthly + 1 Month Free</li>
+              <li>Android + Windows Desktop + Web App</li>
+              <li>Unlimited Mandi Devices &amp; Role Logins</li>
+              <li>18% B2B GST Tax Invoice (Full ITC)</li>
+            </ul>
+            <button type="button" class="select-btn primary" onclick="choosePlan('yearly')">Select Yearly — ₹73,425</button>
+          </article>
+
+          <article class="plan-card" id="card-lifetime">
+            <span class="tag">LIFETIME LICENSE • 3× ANNUAL</span>
+            <h3 class="plan-title">Lifetime Plan</h3>
+            <div class="plan-sub">One-Time Payment • Zero Renewals Forever</div>
+            <div class="price">₹2,20,275 <span>one-time</span></div>
+            <div class="gst-note">Base ₹1,86,673.73 + 18% GST ₹33,601.27</div>
+            <ul class="features">
+              <li>Permanent Lifetime Workspace License</li>
+              <li>Android + Windows Desktop + Web App</li>
+              <li>Unlimited Mandi Devices &amp; Role Logins</li>
+              <li>18% B2B GST Tax Invoice (Full ITC)</li>
+            </ul>
+            <button type="button" class="select-btn" onclick="choosePlan('lifetime')">Select Lifetime — ₹2,20,275</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Checkout & UTR Unlock -->
+    <section id="direct-checkout" class="tint">
+      <div class="wrap">
+        <span class="section-eyebrow">DIRECT UPI / BANK NEFT CHECKOUT</span>
+        <h2>Pay directly &amp; unlock all devices instantly.</h2>
+        <p class="section-sub">Transfer via Business UPI or IOB Bank NEFT/RTGS, then submit your 12-digit UTR reference on the right to unlock your workspace immediately across Web, Windows Desktop, and Android.</p>
+
+        <div class="two-col">
+          <!-- Left: Bank & UPI Ledger -->
+          <div class="panel accent-left">
+            <h3>1. Official Business Payment Details</h3>
+            <p class="panel-desc">Verified merchant account of Aaghaa Solutions (GSTIN: 33BGZPC6586R1Z8).</p>
+
+            <div class="summary-strip">
+              <div>
+                <small>Selected Plan</small>
+                <strong id="selectedPlanName">Yearly Plan (1 Month Free)</strong>
+              </div>
+              <div class="summary-amount" id="selectedPlanPrice">₹73,425</div>
+            </div>
+
+            <div class="kv-list">
+              <div class="kv">
+                <span class="lbl">Direct UPI ID</span>
+                <span class="val-wrap">
+                  <b id="upiText">velu.p.samy@oksbi</b>
+                  <button type="button" class="copy-btn" onclick="copyText('velu.p.samy@oksbi', this)">Copy</button>
+                </span>
+              </div>
+              <div class="kv">
+                <span class="lbl">Account Name</span>
+                <span class="val-wrap"><b>Aaghaa Solutions</b></span>
+              </div>
+              <div class="kv">
+                <span class="lbl">Bank &amp; Branch</span>
+                <span class="val-wrap"><b>Indian Overseas Bank (IOB), Doddampalayam</b></span>
+              </div>
+              <div class="kv">
+                <span class="lbl">Account Number</span>
+                <span class="val-wrap">
+                  <b>109302000000984</b>
+                  <button type="button" class="copy-btn" onclick="copyText('109302000000984', this)">Copy</button>
+                </span>
+              </div>
+              <div class="kv">
+                <span class="lbl">IFSC Code</span>
+                <span class="val-wrap">
+                  <b>IOBA0001093</b>
+                  <button type="button" class="copy-btn" onclick="copyText('IOBA0001093', this)">Copy</button>
+                </span>
+              </div>
+              <div class="kv">
+                <span class="lbl">Account Type</span>
+                <span class="val-wrap"><b>Current Account</b></span>
+              </div>
+              <div class="kv">
+                <span class="lbl">Seller GSTIN</span>
+                <span class="val-wrap"><b>33BGZPC6586R1Z8 (SAC 998314)</b></span>
+              </div>
+            </div>
+
+            <div class="upi-action-bar">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span style="font-size:0.78rem;font-weight:800;color:var(--navy);">Recommended Transfer Remark</span>
+                <button type="button" class="copy-btn" onclick="copyText(document.getElementById('remarkPreview').textContent, this)">Copy Remark</button>
+              </div>
+              <div class="remark-code" id="remarkPreview">Vaalai-YR-workspace</div>
+              <a id="upiDeepLink" class="btn" style="width:100%;" href="upi://pay?pa=velu.p.samy@oksbi&pn=Aaghaa%20Solutions&am=73425.00&cu=INR&tn=Vaalai-YR">
+                Pay ₹73,425 via UPI App
+              </a>
+              <div style="font-size:0.78rem;color:var(--muted);line-height:1.45;">
+                Tip: For Lifetime (₹2,20,275), use Bank NEFT/RTGS/IMPS since most UPI apps cap single transfers at ₹1,00,000/day. You can also sign in to <a href="./" style="color:var(--blue);font-weight:700;">VaalaiApp Web</a> or Windows Desktop for a scannable QR code &amp; Proforma GST PDF.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: UTR Submission Form -->
+          <div class="panel">
+            <h3>2. Submit 12-Digit UTR for Instant Unlock</h3>
+            <p class="panel-desc">Enter your transfer reference right after paying to unlock your workspace immediately.</p>
+
+            <form id="utrForm">
+              <label class="field-lbl" for="planSelect">Selected Plan</label>
+              <select id="planSelect" aria-label="Selected Plan">
+                <option value="monthly">Monthly Plan — ₹6,675 (Incl. 18% GST)</option>
+                <option value="yearly" selected>Yearly Plan — ₹73,425 (1 Month Free, Incl. 18% GST)</option>
+                <option value="lifetime">Lifetime Plan — ₹2,20,275 (Incl. 18% GST)</option>
+              </select>
+
+              <label class="field-lbl" for="wsOrPhone">Registered Owner 10-Digit Mobile or Workspace ID *</label>
+              <input id="wsOrPhone" type="text" placeholder="e.g. 9876543210 or mandi-9876543210" required />
+
+              <label class="field-lbl" for="ownerEmail">Owner Email (For Official GST Tax Invoice) *</label>
+              <input id="ownerEmail" type="email" placeholder="mandi.owner@gmail.com" required />
+
+              <label class="field-lbl" for="bizName">Mandi Legal Name &amp; Optional GSTIN</label>
+              <div class="row-2">
+                <input id="bizName" type="text" aria-label="Mandi Legal Name" placeholder="Mandi Legal Name" />
+                <input id="gstin" type="text" aria-label="Customer GSTIN" placeholder="GSTIN (Optional)" style="text-transform:uppercase;" />
+              </div>
+
+              <label class="field-lbl" for="utrInput">Payment Method &amp; 12-Digit UTR / Bank Ref *</label>
+              <div class="row-method">
+                <select id="payMethod" aria-label="Payment Method">
+                  <option value="upi_qr">UPI</option>
+                  <option value="neft_rtgs">NEFT / RTGS</option>
+                </select>
+                <input id="utrInput" type="text" placeholder="12-digit UTR / Ref No." required />
+              </div>
+
+              <button type="submit" class="btn" style="width:100%;" id="submitUtrBtn">Submit UTR &amp; Unlock All Devices Now</button>
+              <div id="utrResult" class="msg"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Cloud Sync Band -->
+    <section class="dark">
+      <div class="wrap dark-grid">
+        <div>
+          <span class="section-eyebrow">CROSS-PLATFORM ENTITLEMENT</span>
+          <h2>One license. Instant sync everywhere.</h2>
+        </div>
+        <div>
+          <p>
+            Once activated on Web or Windows Desktop, your workspace entitlement automatically unlocks on every registered Android phone, Windows PC, and browser in your Mandi—with zero duplicate fees.
+          </p>
+          <div class="platform-pills">
+            <span class="platform-pill">Android App</span>
+            <span class="platform-pill">Windows Desktop</span>
+            <span class="platform-pill">Live Web PWA</span>
+            <span class="platform-pill">B2B GST Invoice PDF</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organization Registration & Support -->
+    <section id="registration">
+      <div class="wrap">
+        <span class="section-eyebrow">BUSINESS INFORMATION</span>
+        <h2>Verified organization registration.</h2>
+        <div class="reg">
+          <div>
+            <label>Legal Entity</label>
+            <strong>Aaghaa Solutions</strong>
+          </div>
+          <div>
+            <label>D-U-N-S Number</label>
+            <strong>311517525</strong>
+          </div>
+          <div>
+            <label>GSTIN (SAC 998314)</label>
+            <strong>33BGZPC6586R1Z8</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="tint">
+      <div class="wrap two-col" style="align-items:center;">
+        <div>
+          <span class="section-eyebrow">BILLING &amp; SUPPORT</span>
+          <h2>Need help with your license or GST invoice?</h2>
+          <p class="section-sub" style="margin-bottom:0;">
+            Contact Aaghaa Solutions for workspace onboarding, GST invoice corrections, or bank NEFT verification support.
+          </p>
+        </div>
+        <address class="contact-card">
+          <p><span>Company</span><b>Aaghaa Solutions</b></p>
+          <p><span>Owner</span><b>Saranya Chenniappan</b></p>
+          <p><span>Email</span><a href="mailto:aaghaasolutions@gmail.com">aaghaasolutions@gmail.com</a></p>
+          <p><span>Phone</span><a href="tel:+919994467301">+91 99944 67301</a></p>
+          <p><span>GSTIN</span><b>33BGZPC6586R1Z8</b></p>
+          <p><span>Address</span><b>5/145/1, Vadakuthottam, Akkaraithathappali, Alampalayam, Sathyamangalam, Erode, Tamil Nadu, India - 638402</b></p>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="foot-brand">
+        <img class="optional-img" src="icons/aaghaa-logo.png" alt="Aaghaa Solutions logo" />
+        <span>Aaghaa Solutions • VaalaiApp</span>
+      </div>
+      <div class="foot-links">
+        <a href="./">Open Web App</a>
+        <a href="reset-password.html">Password Reset</a>
+        <a href="mailto:aaghaasolutions@gmail.com">Support</a>
+      </div>
+      <span>© 2026 Aaghaa Solutions</span>
     </div>
-  </div>
+  </footer>
 
   <script>
+    document.querySelectorAll('.brand-logo-img').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.hidden = true;
+        if (img.nextElementSibling) img.nextElementSibling.hidden = false;
+      });
+    });
+    document.querySelectorAll('.optional-img').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.style.display = 'none';
+      });
+    });
+
     const SUPABASE_URL = 'https://xjzoqefwmkqiqswjnjfl.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_YRJhWMhlHlR7pX8Mp5KtEw_sUzcj4Fl';
     const PRICES = { monthly: 6675, yearly: 73425, lifetime: 220275 };
+    const PLAN_META = {
+      monthly: { label: 'Monthly Plan', tag: 'MTH', formatted: '₹6,675' },
+      yearly: { label: 'Yearly Plan (1 Month Free)', tag: 'YR', formatted: '₹73,425' },
+      lifetime: { label: 'Lifetime Plan (Zero Renewals)', tag: 'LIFE', formatted: '₹2,20,275' }
+    };
+
+    const planSelect = document.getElementById('planSelect');
+    const wsInput = document.getElementById('wsOrPhone');
+
+    function resolveWorkspaceCode(raw) {
+      const val = (raw || '').trim();
+      const digits = val.replace(/[^0-9]/g, '').slice(-10);
+      if (!val) return 'workspace';
+      return val.startsWith('mandi-') ? val : (digits.length === 10 ? `mandi-${digits}` : val);
+    }
+
+    function syncCheckoutUi() {
+      const cycle = planSelect.value in PRICES ? planSelect.value : 'yearly';
+      const meta = PLAN_META[cycle];
+      const amount = PRICES[cycle];
+      const ws = resolveWorkspaceCode(wsInput.value).replace(/[^a-zA-Z0-9-]/g, '');
+      const remark = `Vaalai-${meta.tag}-${ws}`;
+
+      document.getElementById('selectedPlanName').textContent = meta.label;
+      document.getElementById('selectedPlanPrice').textContent = meta.formatted;
+      document.getElementById('remarkPreview').textContent = remark;
+
+      const upiUrl = `upi://pay?pa=${encodeURIComponent('velu.p.samy@oksbi')}&pn=${encodeURIComponent('Aaghaa Solutions')}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(remark)}`;
+      const upiLink = document.getElementById('upiDeepLink');
+      upiLink.href = upiUrl;
+      upiLink.textContent = `Pay ${meta.formatted} via UPI App`;
+
+      ['monthly', 'yearly', 'lifetime'].forEach((k) => {
+        const card = document.getElementById(`card-${k}`);
+        if (card) card.classList.toggle('selected', k === cycle);
+      });
+    }
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('plan') && PRICES[params.get('plan')]) {
-      document.getElementById('planSelect').value = params.get('plan');
+      planSelect.value = params.get('plan');
     }
     if (params.get('workspace')) {
-      document.getElementById('wsOrPhone').value = params.get('workspace');
+      wsInput.value = params.get('workspace');
     }
     if (params.get('email')) {
       document.getElementById('ownerEmail').value = params.get('email');
@@ -280,14 +983,29 @@
       document.getElementById('gstin').value = params.get('gstin');
     }
 
+    planSelect.addEventListener('change', syncCheckoutUi);
+    wsInput.addEventListener('input', syncCheckoutUi);
+    syncCheckoutUi();
+
     function choosePlan(plan) {
-      document.getElementById('planSelect').value = plan;
+      planSelect.value = plan;
+      syncCheckoutUi();
       document.getElementById('direct-checkout').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function copyText(val) {
-      navigator.clipboard.writeText(val);
-      alert('Copied: ' + val);
+    function copyText(val, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      if (btn) {
+        const original = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1600);
+      }
     }
 
     document.getElementById('utrForm').addEventListener('submit', async (e) => {
@@ -297,10 +1015,10 @@
       box.className = 'msg';
       box.style.display = 'none';
 
-      const cycle = document.getElementById('planSelect').value;
-      const rawWs = document.getElementById('wsOrPhone').value.trim();
+      const cycle = planSelect.value;
+      const rawWs = wsInput.value.trim();
       const digits = rawWs.replace(/[^0-9]/g, '').slice(-10);
-      const workspaceCode = rawWs.startsWith('mandi-') ? rawWs : (digits.length === 10 ? `mandi-${digits}` : rawWs);
+      const workspaceCode = resolveWorkspaceCode(rawWs);
       const email = document.getElementById('ownerEmail').value.trim().toLowerCase();
       const bizName = document.getElementById('bizName').value.trim();
       const gstin = document.getElementById('gstin').value.trim().toUpperCase();
